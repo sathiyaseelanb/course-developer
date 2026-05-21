@@ -38,6 +38,91 @@ button{padding:10px 14px;border:none;border-radius:8px;background:#2157ff;color:
 </div>
 
 <div class="card">
+
+<h3>Course Description Generator</h3>
+
+<p>
+Generate a crisp MBA course description in one click.
+</p>
+
+<label>Primary Focus</label>
+
+<select id="courseType">
+
+<option>Conceptual Foundations</option>
+<option>Industry Application</option>
+<option>Strategy & Decision Making</option>
+<option>Analytics & AI</option>
+<option>Research Orientation</option>
+
+</select>
+
+<label>Keywords (optional)</label>
+
+<input
+id="keywords"
+placeholder="Example: compensation, analytics, sustainability">
+
+<button onclick="generateDescription()">
+
+Generate Description
+
+</button>
+
+<button onclick="regenerateDescription()">
+
+Regenerate
+
+</button>
+
+<button onclick="shortenDescription()">
+
+Make Crisp
+
+</button>
+
+<button onclick="industryDescription()">
+
+Industry Version
+
+</button>
+
+<div style="margin-top:20px">
+
+<textarea
+id="descriptionBox"
+rows="7"
+placeholder="Generated description will appear here"
+style="
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd">
+</textarea>
+
+</div>
+
+<div style="margin-top:15px">
+
+<button onclick="approveDescription()">
+
+Approve
+
+</button>
+
+<span
+id="approvalStatus"
+style="
+margin-left:20px;
+font-weight:bold;
+color:green">
+</span>
+
+</div>
+
+</div>
+  
+<div class="card">
 <h3>Generated Course Pack</h3>
 <div id="status"></div>
 <div id="output" class="output"></div>
