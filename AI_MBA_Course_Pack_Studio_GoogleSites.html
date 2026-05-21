@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI MBA Course Pack Studio</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;margin:0}
+.container{max-width:1100px;margin:auto;padding:24px}
+.card{background:#fff;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+input,textarea,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+button{padding:10px 14px;border:none;border-radius:8px;background:#2157ff;color:#fff;margin-right:8px;cursor:pointer}
+.secondary{background:#666}
+.output{white-space:pre-wrap;background:#fafafa;padding:14px;border-radius:8px}
+.badge{display:inline-block;padding:6px 10px;background:#eef3ff;border-radius:999px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI MBA Course Pack Studio</h1>
+
+<div class="card">
+<h3>Course Setup</h3>
+<input id="title" placeholder="Course Title">
+<input id="code" placeholder="Course Code">
+<select id="tone">
+<option>Academic</option>
+<option>Industry-Oriented</option>
+<option>Research-Oriented</option>
+<option>Student-Friendly</option>
+</select>
+<textarea id="intent" rows="4" placeholder="What should students learn?"></textarea>
+<button onclick="generate()">Generate</button>
+<button onclick="regenerate()">Regenerate</button>
+<button onclick="simplify()">Simplify</button>
+<button onclick="saveDraft()">Save Draft</button>
+<button class="secondary" onclick="loadDraft()">Load Draft</button>
+</div>
+
+<div class="card">
+<h3>Generated Course Pack</h3>
+<div id="status"></div>
+<div id="output" class="output"></div>
+</div>
+
+<div class="card">
+<h3>Alignment</h3>
+<label><input type="checkbox" id="aacsb"> AACSB</label><br>
+<label><input type="checkbox" id="ai"> AI Integration</label><br>
+<label><input type="checkbox" id="exp"> Experiential Learning</label><br>
+<button onclick="mapping()">Generate Alignment</button>
+<div id="map" class="output"></div>
+</div>
+
+<div class="card">
+<button onclick="window.print()">Print / Export PDF</button>
+<button onclick="download()">Download Pack</button>
+</div>
+
+</div>
+
+<script>
+let pack="";
+
+function build(mode="default"){
+let t=document.getElementById("title").value || "MBA Course";
+let c=document.getElementById("code").value || "COURSE";
+let intent=document.getElementById("intent").value || "Course intent";
+
+pack=`COURSE: ${t}
+CODE: ${c}
+
+Description:
+${intent}
+
+Learning Outcomes
+1. Apply managerial frameworks
+2. Analyse business decisions
+3. Integrate AI responsibly
+
+Modules
+M1 Foundations
+M2 Applications
+M3 Strategy
+M4 Experiential Project
+
+Teaching Plan
+10 lecture sessions
+10 experiential sessions
+
+Assessment
+Quiz | Case | Project`;
+
+if(mode==="simple"){
+pack=pack.replace("Analyse","Understand");
+}
+if(mode==="industry"){
+pack+="\n\nIndustry consulting challenge included.";
+}
+render();
+}
+
+function generate(){build();}
+function regenerate(){build("industry");}
+function simplify(){build("simple");}
+
+function render(){
+document.getElementById("status").innerHTML=
+'<span class="badge">Review</span><span class="badge">Modify</span><span class="badge">Approve</span>';
+document.getElementById("output").textContent=pack;
+}
+
+function saveDraft(){
+localStorage.setItem("coursePack",JSON.stringify({
+title:title.value,
+code:code.value,
+intent:intent.value,
+pack:pack
+}));
+alert("Draft saved.");
+}
+
+function loadDraft(){
+let d=JSON.parse(localStorage.getItem("coursePack")||"{}");
+title.value=d.title||"";
+code.value=d.code||"";
+intent.value=d.intent||"";
+pack=d.pack||"";
+render();
+}
+
+function mapping(){
+let x=[];
+if(aacsb.checked)x.push("AACSB → AoL mapping enabled");
+if(ai.checked)x.push("AI → Minimum AI-enabled sessions");
+if(exp.checked)x.push("Experiential → Activity-based learning");
+document.getElementById("map").textContent=x.join("\n");
+}
+
+function download(){
+const blob=new Blob([pack],{type:"text/plain"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="MBA_Course_Pack.txt";
+a.click();
+}
+</script>
+</body>
+</html>
